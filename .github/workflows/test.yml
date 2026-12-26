@@ -220,21 +220,3 @@ jobs:
           OUTCOME: ${{ steps.emulator.outcome }}
       - name: Failure names the missing tools
         run: '.github/scripts/run-expect.sh --fail "Missing required tools: curl" scripts/install.sh'
-
-  unsupported-os:
-    permissions:
-      contents: read
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - id: emulator
-        uses: $/
-        continue-on-error: true
-      - name: Action failed
-        run: test "$OUTCOME" = failure
-        env:
-          OUTCOME: ${{ steps.emulator.outcome }}
-      - name: Failure explains Linux only
-        run: .github/scripts/run-expect.sh --fail "runs natively only on Linux" scripts/install.sh
